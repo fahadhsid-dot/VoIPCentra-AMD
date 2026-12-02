@@ -2,21 +2,20 @@
 
 Licensed answering machine detection for supported VICIdial and ViciBox dialers.
 
-## VoIP Centra AMD · 0.3.0
+## VoIP Centra AMD · 0.3.1
 
 Installed on ViciBox 12 / Asterisk 18 in a three-dialer VICIdial cluster with a separate database server. The installer detected supported carrier routes and preserved the existing campaign prefixes and carrier destinations.
 
 ### Install on a clean compatible dialer
 
-Open your trial in the [VoIP Centra portal](https://voipcentra.net/amd-license/), select **Generate install command** beside the registered server IP, and run the copied command as root on that server. It verifies the downloads and activates automatically. The command is single-use and expires after 15 minutes.
+Register the dialer public IP in the [VoIP Centra portal](https://voipcentra.net/amd-license/) and run the same command below as root on each supported ViciBox dialer. An eligible license activates automatically.
 
-For manual activation, use the command below and enter the activation key issued for that server.
 
 ```bash
-( f=$(mktemp) && trap 'rm -f "$f"' EXIT && curl -fsSL --proto '=https' --proto-redir '=https' -o "$f" 'https://raw.githubusercontent.com/fahadhsid-dot/VoIPCentra-AMD/e566e7ba980cc022df4c684aef48bef286365787/VoIPCentra-AMD-0.3.0-cluster-install.sh' && printf '%s  %s\n' '7fa998473eae48e0f022feef6f2b060393666a63c03a789a2d7190a959b21c31' "$f" | sha256sum -c - && sudo bash "$f" )
+( f=$(mktemp) && trap 'rm -f "$f"' EXIT && curl -fsSL --proto '=https' --proto-redir '=https' -o "$f" 'https://raw.githubusercontent.com/fahadhsid-dot/VoIPCentra-AMD/3607068d97d5ae6c86a7aa423e8e0ba04025f880/VoIPCentra-AMD-0.3.1-ratio-ip-install.sh' && printf '%s  %s\n' '103528a9495a1cf620cd600760e22438c63f8348e64f94aa1eb5d241c1fd5d13' "$f" | sha256sum -c - && sudo bash "$f" )
 ```
 
-The command checks the SHA-256 before starting installation. It expects an eligible VICIdial carrier route and a supported native 8369 handoff. Use a supervised upgrade if a VC AMD installation is already present.
+The installer verifies the download and requires a supported outbound route for an active RATIO campaign. It excludes manual and three-way prefixes. For each answered candidate call, the dialer checks for a matching VICIdial RATIO autodial record before running AMD.
 
 ### Uninstall
 
