@@ -2,7 +2,7 @@
 
 Licensed answering machine detection for supported VICIdial and ViciBox dialers.
 
-## VoIP Centra AMD · 0.3.2
+## VoIP Centra AMD · 0.3.3
 
 Installed on ViciBox 12 / Asterisk 18 in a three-dialer VICIdial cluster with a separate database server. The installer detected supported carrier routes and preserved the existing campaign prefixes and carrier destinations.
 
@@ -12,10 +12,12 @@ Register the dialer public IP in the [VoIP Centra portal](https://voipcentra.net
 
 
 ```bash
-( f=$(mktemp) && trap 'rm -f "$f"' EXIT && curl -fsSL --proto '=https' --proto-redir '=https' -o "$f" 'https://raw.githubusercontent.com/fahadhsid-dot/VoIPCentra-AMD/35d9287afdff11bd84b26758e66b99427dcccc2f/VoIPCentra-AMD-0.3.2-ratio-ip-install.sh' && printf '%s  %s\n' 'fb332165ee2e2879ccab2f98603cd53422eaf5cb880b092a8187408a0e01187c' "$f" | sha256sum -c - && sudo bash "$f" )
+( f=$(mktemp) && trap 'rm -f "$f"' EXIT && curl -fsSL --proto '=https' --proto-redir '=https' -o "$f" 'https://raw.githubusercontent.com/fahadhsid-dot/VoIPCentra-AMD/3bb772ef1aadebe2aab77389eed2000b32deb295/VoIPCentra-AMD-0.3.3-ratio-ip-install.sh' && printf '%s  %s\n' '801945fa0c3cd5a8a0c0105b707c0857118a0f4a2c72fb49519ec38485335b6c' "$f" | sha256sum -c - && sudo bash "$f" )
 ```
 
 The installer verifies the download and requires a supported outbound route for an active RATIO campaign. It excludes manual and three-way prefixes. For each answered candidate call, the dialer checks for a matching VICIdial RATIO autodial record before running AMD.
+
+Fresh installations automatically send aggregate verdict counts and detection timing to the account dashboard. The scheduled report covers the last completed hour.
 
 ### Uninstall
 
